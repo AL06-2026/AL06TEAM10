@@ -1,118 +1,118 @@
-# Blogle2
+# FitProof — 피트니스 트레이너 검증 채용 플랫폼
 
-수강생들이 같은 기준으로 AI와 함께 개발하기 위한 SPA 프로젝트입니다.
+AI 부트캠프 6기 **10팀** 프로젝트입니다. 피트니스 센터 대표·관리자가 **면접 전에** 트레이너의 역량을 판단할 수 있도록, 프로필·케이스 테스트 결과·평가 데이터를 묶어 보여주는 채용 플랫폼입니다.
 
-이 레포의 문서는 완성된 정답이 아니라, 팀이 기본값을 기준으로 논의하고 확정해가는 출발점입니다.
+10개 팀 중 구현 범위가 가장 넓습니다. (브랜치 21개, 커밋 52개)
 
-## 프로젝트 전제
+## 문제 정의
 
-- 이 프로젝트는 React, TypeScript, Vite 기반 SPA입니다.
-- 역할(지원자·채용담당자·면접관)별로 화면이 나뉩니다.
-- 세부 작업 규칙은 `AGENTS.md`와 `docs` 문서를 기준으로 합니다.
+피트니스 센터 대표는 트레이너 채용이 급한 상황에서 실력 있는 인재를 빠르게 뽑으려 합니다. 하지만 이력서와 자격증만으로는 회원 지도 역량, 수업 스타일, 매출 기여 가능성을 판단하기 어렵습니다.
+
+잘못 뽑으면 약 3개월의 시간 낭비, 재교육 비용, 회원 이탈, 운영 손실이 발생합니다. 채용 실패 1회당 손실은 수백만 원대로 가정합니다.
+
+**기회** — 피트니스 업계에는 트레이너 역량을 객관적으로 비교할 신뢰 기준이 없습니다. FitProof는 검증 프로필·평가 문항·케이스 테스트 결과·포트폴리오 템플릿을 묶어 채용 전 판단 근거를 제공합니다.
+
+## 역할과 화면
+
+두 개의 역할이 각자 흐름을 가집니다.
+
+**채용자(센터 대표·관리자)**
+
+| 화면 | 설명 |
+| --- | --- |
+| `RecruiterHome` | 채용자 홈 |
+| `Trainers` | 트레이너 목록 — 조건 기반 필터·추천 |
+| `TrainerDetail` | 트레이너 상세 |
+| `GradingReport` | AI 채점 리포트 |
+
+**트레이너(`candidate`)**
+
+| 화면 | 설명 |
+| --- | --- |
+| `Onboarding` | 온보딩 — 조건 입력, 임시 저장 지원 |
+| `TrainerFlow` | 케이스 테스트·인증·채용 제안 대응 |
+
+하위 PRD는 `docs/prd-trainer-flow-1.0.md`입니다. 역할 접근 제어는 `components/RequireRole.tsx`가 담당합니다.
+
+## 기술 스택
+
+React 18 · TypeScript · Vite · React Router 7 · Tailwind CSS 4 · Docker (Node 22)
 
 ## 실행 방법
 
-1. 의존성을 설치합니다.
-   - 권장: `bun install`
-2. 환경변수 파일을 준비합니다.
-   - `.env.example`을 참고해 `.env`를 만듭니다.
-3. 개발 서버를 실행합니다.
-   - `bun run dev`
-4. 배포 전 빌드를 확인합니다.
-   - `bun run build`
+```bash
+bun install
+```
 
-## 문서 검토 순서
+```bash
+bun run dev
+```
 
-모든 작업에서 아래 문서를 전부 읽는 것이 아니라, 먼저 작업 성격을 판단한 뒤 필요한 문서만 추가로 확인합니다.
+`.env.example`을 참고해 `.env`를 먼저 만들어야 합니다.
 
-1. `AGENTS.md`
-   - AI가 실제 작업 중 반드시 지킬 실행 규칙을 정합니다.
-2. `docs/project-rules.md`
-   - 협업, 브랜치, PR, 승인, 병합 기준을 정합니다.
-3. `docs/data-guide.md`
-   - 유저, 역할, 더미 데이터, DB 구조 기준을 정합니다.
-4. `docs/design-system.md`
-   - 모든 화면이 따라야 할 최소 디자인 기준을 정합니다.
-5. `docs/firebase-guide.md`
-   - Firebase 사용 범위, 환경변수, 배포 기준을 정합니다.
-6. `docs/trainer-ia-db.md`
-   - 트레이너 검증·채용 역할, IA, DB 관계를 시각화합니다.
+테스트 — 10개 팀 중 유일하게 테스트가 있습니다.
 
-## 문서 확인 기준
+```bash
+npm test
+```
 
-- 일반 코드/문서 작업: `AGENTS.md`
-- 협업, 브랜치, PR, 병합, 승인: `docs/project-rules.md`
-- 데이터 이름, 컬렉션, 필드, 상태값, 역할 값: `docs/data-guide.md`
-- 화면 톤, 레이아웃, 컴포넌트, 반응형: `docs/design-system.md`
-- Firebase 연결, 환경변수, 배포, 보안: `docs/firebase-guide.md`
-- 작업이 여러 영역에 걸치면 해당 문서만 추가로 확인합니다.
+빌드 확인:
 
-## 문서 운영 방식
+```bash
+bun run build
+```
 
-- `README.md`는 문서 입구 역할만 하고, 세부 규칙은 담당 문서를 따릅니다.
-- 실제 기준은 담당 문서에 기록합니다.
-- 팀 논의 후 확정한 내용은 각 문서의 `최종 결정` 영역에 기록합니다.
-- 결정이 바뀌면 `변경 이력`에 이유를 남깁니다.
-- 코드보다 문서 기준이 먼저입니다. 기준이 없으면 먼저 담당 문서에 기록합니다.
+## 폴더 구조
 
-## 처음 클론한 뒤 온보딩
+```
+src/
+├── routes/
+│   ├── Home.tsx · Login.tsx
+│   ├── RecruiterHome.tsx
+│   ├── Trainers.tsx · TrainerDetail.tsx
+│   ├── Onboarding.tsx · onboardingConditions.ts · onboardingDraft.ts
+│   ├── TrainerFlow.tsx
+│   ├── GradingReport.tsx
+│   └── trainerFilters.ts
+├── components/
+│   ├── TrainerCard.tsx · TrainerFilterBar.tsx
+│   ├── HireProposalButton.tsx · RequireRole.tsx
+│   ├── match/
+│   └── Avatar · ChipGroup · Segmented · ProductHeader
+├── data/           trainers · gradingReports 샘플 데이터
+├── lib/            notifications · offers
+├── auth/session.ts 세션 관리
+├── demoMode.ts     데모 모드
+└── trainerFlow.ts
+tests/              node:test 기반 테스트
+```
 
-처음 레포를 클론한 수강생은 AI에게 아래처럼 요청합니다.
+## 문서
 
-- 이 레포를 처음 클론했습니다. 문서 기준을 지키면서 우리 팀 협업 온보딩을 시작해줘.
+| 문서 | 내용 |
+| --- | --- |
+| `AGENTS.md` | AI 작업 시 지켜야 할 실행 규칙 |
+| `docs/prd-1.0.md` | 제품 요구사항 (문제 정의·목표·역할) |
+| `docs/prd-trainer-flow-1.0.md` | 트레이너 플로우 하위 PRD |
+| `docs/project-rules.md` | 협업·브랜치·PR·병합 기준 |
+| `docs/data-guide.md` | 데이터 이름·상태값·역할 기준 |
+| `docs/design-system.md` | 화면 디자인 기준 |
+| `docs/firebase-guide.md` | Firebase 사용 범위·환경변수·배포 |
+| `docs/onboarding.md` | 클론 직후 팀 온보딩 절차 |
 
-온보딩 진행 문서는 `docs/onboarding.md`입니다.
+## 브랜치
 
-온보딩은 앞쪽 `[정하기]` 단계 → 뒤쪽 `[이해하기]` 단계 순서로, 한 번에 한 단계씩 진행합니다. 정하기는 팀이 답을 정하는 부분이고, 이해하기는 팀원이 다 같이 보며 문제로 맞춰 보는 부분입니다.
+기본 브랜치는 `main`이며, 총 21개 브랜치가 보존되어 있습니다. 대부분 `student/<이름>/<작업>` 규칙을 따르는 개인 작업 브랜치입니다.
 
-0. 입력 자료 확인 — 문제정의서 시트에서 Markdown(md)을 출력해 대화창에 붙여넣고, Firebase SDK 설정값도 함께 전달합니다. 문제정의서 Markdown은 참조만 하고, SDK 값은 AI가 `.env`에 저장합니다.
-1. [정하기] 팀 구성 (`README.md`) — 팀장을 확정합니다.
-2. [정하기] 디자인 방향 (`docs/design-system.md`) — 레퍼런스·분위기·색상을 가장 많이 논의합니다.
-3. [이해하기] AI 작동 규칙 (`AGENTS.md`) — 위험 작업은 먼저 물어본다는 점을 맞춰 봅니다.
-4. [이해하기] 데이터 관문 (`docs/data-guide.md`) — 새 데이터는 사전을 먼저 거친다는 점을 맞춰 봅니다.
-
-진행 원칙은 다음과 같습니다.
-
-- 문제 정의서와 유저 플로우 설계서는 외부에서 작성해 들어온 입력 문서입니다. 온보딩에서는 수정하지 않고 옆에 두고 참조하며, 그 내용을 협업 규약 문서에 옮겨 적지 않습니다. Firebase SDK 값은 문서에 옮겨 적지 않고 `.env`에만 저장합니다.
-- 협업 안전장치(브랜치 → AI 리뷰 → 팀장 병합)는 온보딩 흐름의 단계로 다루지 않고, `docs/onboarding.md`의 **부록**과 `docs/project-rules.md`에 정리해 둡니다. 기본값으로 적용되며 실제 작업 중에 익히고 필요할 때 참고합니다.
-- 배포 범위는 온보딩에서 따로 묻지 않고, 실제 배포가 필요할 때 `docs/firebase-guide.md`를 확인합니다.
-- 온보딩이 끝나면 AI가 PRD 1.0 생성 여부를 묻고, 동의하면 정한 내용 중심으로 `docs/prd-1.0.md`를 생성합니다.
-- 팀에서 바꿀 기준이 있으면 AI가 담당 문서의 `최종 결정`과 `변경 이력`에 반영하고, 사람은 결과를 검토합니다. (PR 최종 병합만 팀장이 담당합니다.)
-- 온보딩이 끝나면 각 수강생은 개인 브랜치를 만들고 작업을 시작합니다.
-
-## AI 작업 요청 기본 흐름
-
-1. 작업 목적을 정합니다.
-2. 영향을 받는 역할 화면을 정합니다.
-   - 지원자
-   - 채용담당자
-   - 면접관
-   - 공통 화면
-   - 데이터/Firebase
-3. 관련 문서를 확인합니다.
-4. AI에게 작업을 요청합니다.
-5. AI가 실행, 빌드, 린트 결과를 확인합니다.
-6. 수강생이 결과를 검토하고 승인합니다.
-
-## 현재 기술 기준
-
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Firebase
-- Bun
-
-## 최종 결정
-
-- 팀장: 최영
-
-## 변경 이력
-
-- 2026-06-30: 온보딩 1단계에서 팀장을 최영으로 확정
+```bash
+git branch -r
+```
 
 ## 주의사항
 
 - `.env`는 Git에 올리지 않습니다.
-- Firebase 키는 `.env.example`에 값 없이 이름만 공유합니다.
-- 디자인 기준은 `docs/design-system.md` 기준을 따릅니다.
+- 팀장이 PR 최종 병합을 담당합니다.
+
+---
+
+이 저장소는 6기 수료 자료를 보존하기 위한 아카이브 사본입니다.
